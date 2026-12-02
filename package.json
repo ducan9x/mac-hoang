@@ -1,0 +1,26 @@
+{
+  "name": "mac-hoang",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mặc Hoang — bản chơi thử tu tiên trên bản đồ thủy mặc",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @mac-hoang/server\" \"npm run dev -w @mac-hoang/web\"",
+    "dev:server": "npm run dev -w @mac-hoang/server",
+    "dev:web": "npm run dev -w @mac-hoang/web",
+    "build": "npm run build -w @mac-hoang/shared && npm run build -w @mac-hoang/server && npm run build -w @mac-hoang/web",
+    "test": "npm run test -w @mac-hoang/shared && npm run test -w @mac-hoang/server && npm run test -w @mac-hoang/web",
+    "start": "npm run start -w @mac-hoang/server",
+    "worldgen:probe": "npm run worldgen:probe -w @mac-hoang/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
